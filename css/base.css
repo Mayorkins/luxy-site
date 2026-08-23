@@ -1,0 +1,142 @@
+/* ============================================================
+   LUXY — base.css
+   reset · cursor · editorial type · buttons · labels · reveals
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.lenis{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto}
+
+body{
+  background:var(--white);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--black);color:var(--cream)}
+
+/* ------- circular cursor (fine pointers only) ------- */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor, html.has-cursor a, html.has-cursor button,
+  html.has-cursor input, html.has-cursor select, html.has-cursor textarea,
+  html.has-cursor summary, html.has-cursor label, html.has-cursor [role="button"]{cursor:none}
+  html.has-cursor .cursor{
+    display:grid;place-items:center;position:fixed;top:0;left:0;z-index:500;
+    width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+    background:#FFF;mix-blend-mode:difference;pointer-events:none;
+    transform:translate3d(-120px,-120px,0);
+    transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),
+      background-color .25s,scale .18s var(--ease);
+  }
+  html.has-cursor .cur-label{
+    font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--black);opacity:0;transform:scale(.5);white-space:nowrap;
+    transition:opacity .16s,transform .22s var(--ease);
+  }
+  html.has-cursor .cursor.is-hover{width:44px;height:44px;margin:-22px 0 0 -22px}
+  html.has-cursor .cursor.is-labelled{
+    width:76px;height:76px;margin:-38px 0 0 -38px;mix-blend-mode:normal;background:var(--cream);
+  }
+  html.has-cursor .cursor.is-labelled .cur-label{opacity:1;transform:scale(1)}
+  html.has-cursor .cursor.is-down{scale:.78}
+}
+
+img{display:block;max-width:100%;background:var(--cream)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+ul{list-style:none}
+main{position:relative;z-index:2}
+
+.container{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sec{padding-block:clamp(4.5rem,10vh,8.5rem);position:relative}
+.dark{background:var(--black);color:var(--cream)}
+
+/* ------- editorial typography ------- */
+.h-display{
+  font-family:var(--serif);font-weight:300;text-transform:uppercase;
+  font-size:clamp(3.2rem,9.6vw,9rem);line-height:.96;letter-spacing:.02em;
+}
+.h-serif{
+  font-family:var(--serif);font-weight:300;text-transform:uppercase;
+  font-size:clamp(2.2rem,5vw,4.6rem);line-height:1;letter-spacing:.02em;
+}
+.h-serif em{font-style:italic;text-transform:none;letter-spacing:0}
+.h-sub{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.25;color:inherit;
+}
+
+.label{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.64rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-dim);
+}
+.dark .label{color:var(--cream-dim)}
+.label .rule{width:2.2rem;height:1px;background:currentColor;opacity:.55}
+
+.lede{color:var(--ink-dim);font-size:clamp(.95rem,1.2vw,1.08rem);max-width:52ch;font-weight:300}
+.dark .lede{color:var(--cream-dim)}
+
+/* ------- buttons — quiet, precise, arrow-led ------- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:.9rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  padding:1.1rem 1.9rem;border:1px solid var(--ink);color:var(--ink);background:transparent;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s;
+  will-change:transform;
+}
+.btn .arr{transition:transform .35s var(--ease);font-weight:400}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.solid{background:var(--ink);color:var(--cream)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.dark .btn{border-color:var(--cream);color:var(--cream)}
+.dark .btn:hover{background:var(--cream);color:var(--black)}
+.dark .btn.solid{background:var(--cream);color:var(--black)}
+.dark .btn.solid:hover{background:transparent;color:var(--cream)}
+.btn.tight{padding:.85rem 1.4rem}
+
+/* underline link */
+.lnk{
+  position:relative;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.55rem;padding-bottom:.3rem;
+}
+.lnk::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform-origin:right;transition:transform .4s var(--ease)}
+.lnk:hover::after{transform:scaleX(0);transform-origin:left}
+.lnk .arr{transition:transform .35s var(--ease)}
+.lnk:hover .arr{transform:translateX(4px)}
+
+/* wishlist heart */
+.wish{transition:transform .3s var(--ease)}
+.wish svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;transition:fill .3s,stroke .3s}
+.wish.on svg{fill:var(--ink);stroke:var(--ink)}
+.dark .wish.on svg{fill:var(--cream);stroke:var(--cream)}
+.wish.pop{animation:wishpop .45s var(--ease)}
+@keyframes wishpop{35%{transform:scale(1.35)}}
+
+/* image fade-in (blur-up lite) */
+.imgbox{position:relative;overflow:hidden;background:#ECE7DD}
+.imgbox img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.imgbox img.ld{opacity:1;transform:scale(1)}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(28px)}
+.no-motion .rv{opacity:1;transform:none}
+.hl{display:block;overflow:hidden;padding-block:.05em}
+.hl>i{display:inline-block;transform:translateY(112%);font-style:normal}
+.no-motion .hl>i{transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* focus */
+:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px}
+
+/* toast */
+.toast{
+  position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,1.4rem);z-index:420;
+  background:var(--black);color:var(--cream);font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  padding:.9rem 1.4rem;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}

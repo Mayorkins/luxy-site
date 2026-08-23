@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account — LUXY</title>
+<meta name="description" content="Your LUXY account — orders, wishlist, addresses and preferences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0B'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Georgia' text-anchor='middle' fill='%23F4F0E8'%3EL%3C/text%3E%3C/svg%3E">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="account">
+<main>
+  <div class="container page-head">
+    <span class="label rv"><span class="rule"></span>YOUR ACCOUNT</span>
+    <h1 class="h-display rv" style="font-size:clamp(2.6rem,7vw,7rem)">GOOD<br>EVENING<em class="h-serif" style="font-size:.5em">.</em></h1>
+  </div>
+  <div class="container acct" style="padding-block:2rem 4rem">
+    <div class="acct-nav" role="tablist" aria-label="Account sections" data-acct-nav>
+      <button class="on" role="tab" aria-selected="true" data-pane="orders">ORDERS</button>
+      <button role="tab" aria-selected="false" data-pane="wishlist">WISHLIST</button>
+      <button role="tab" aria-selected="false" data-pane="addresses">ADDRESSES</button>
+      <button role="tab" aria-selected="false" data-pane="profile">PROFILE</button>
+      <button role="tab" aria-selected="false" data-pane="prefs">PREFERENCES</button>
+    </div>
+    <div>
+      <section class="acct-pane on" data-pane-host="orders" role="tabpanel"><div data-orders></div></section>
+      <section class="acct-pane" data-pane-host="wishlist" role="tabpanel"><div class="pgrid" data-acct-wish style="padding-block:0"></div></section>
+      <section class="acct-pane" data-pane-host="addresses" role="tabpanel">
+        <div class="empty" style="padding-block:2rem"><h2 style="font-size:1.8rem">No addresses yet.</h2>
+          <button class="btn" data-demo style="justify-self:center">ADD ADDRESS <span class="arr">→</span></button></div>
+      </section>
+      <section class="acct-pane" data-pane-host="profile" role="tabpanel">
+        <div class="prose">
+          <div class="frow"><div class="field"><label for="pf-f">FIRST NAME</label><input id="pf-f" value="Guest"></div>
+          <div class="field"><label for="pf-l">LAST NAME</label><input id="pf-l" value="Visitor"></div></div>
+          <div class="field"><label for="pf-e">EMAIL</label><input id="pf-e" type="email" value="guest@luxy.example"></div>
+          <button class="btn" data-demo>SAVE CHANGES</button>
+        </div>
+      </section>
+      <section class="acct-pane" data-pane-host="prefs" role="tabpanel">
+        <div class="pref">New season letters <button class="tgl on" role="switch" aria-checked="true" data-tgl aria-label="New season letters"></button></div>
+        <div class="pref">Restock alerts <button class="tgl" role="switch" aria-checked="false" data-tgl aria-label="Restock alerts"></button></div>
+        <div class="pref">Order updates by SMS <button class="tgl" role="switch" aria-checked="false" data-tgl aria-label="Order updates by SMS"></button></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="js/pages.js"></script>
+</body>
+</html>
